@@ -19,9 +19,8 @@ flowchart TD
     subgraph ZSHRC ["~/.zshrc  =  link to jayci/.zshrc"]
         R1["THIS MAC block<br/>JAVA_HOME = Processing's JDK<br/>PATH += JDK bin, ~/.local/bin, VS Code bin"]
         R1 --> R2{"~/.jayrc exists?"}
-        R2 -->|no| R6
-        R6["Git prompt: vcs_info on every prompt<br/>setopt PROMPT_SUBST<br/>PROMPT = path (branch *+) >"]
-        R6 --> R7["setopt auto_cd<br/>cdpath = . ~ ~/jaycode"]
+        R2 -->|no| R7
+        R7["setopt auto_cd<br/>cdpath = . ~ ~/jaycode"]
     end
 
     R2 -->|yes, source it| J1
@@ -46,7 +45,7 @@ flowchart TD
 
     C1 -.-> U1["jayci_utilities.sh defines<br/>jayci_announce jayci_error jayci_functions<br/>jayci_test_source_pipeline jayci_update_repos"]
     C1 -.-> U2["jayhere.sh defines<br/>jayci_alias jayci_git_tags jayci_git_branch"]
-    C1 -.-> U3["jayrc-prompt.cfg exports<br/>CLICOLOR=1  LSCOLORS"]
+    C1 -.-> U3["jayrc-prompt.cfg exports<br/>CLICOLOR=1  LSCOLORS<br/>zsh only: git prompt, see diagram 8<br/>vcs_info on every prompt, PROMPT_SUBST<br/>PROMPT = path (branch *+) >"]
     C2 -->|"2nd: snapcap/snapcap.cfg"| S1
 
     subgraph SCFG ["EXTERNAL: snapcap/snapcap.cfg"]
@@ -61,8 +60,8 @@ flowchart TD
     end
 
     S5 -->|"no more *.cfg"| J9["back in .jayrc: jayci_functions<br/>lists public functions grouped by repo folder<br/>jayci, snapcap, any new repo; hides _helpers"]
-    J9 --> R6
-    J7 --> R6
+    J9 --> R7
+    J7 --> R7
     R7 --> READY(["Prompt ready"])
 
     classDef sys fill:#EFEDE8,stroke:#A39E93,color:#4A4740
@@ -72,6 +71,13 @@ flowchart TD
     class S1,S2,S3,S4,S5 ext
 
 %% FOSSIL RECORD
+%% 2026-12-01: the git prompt moved from .zshrc to configs/jayrc-prompt.cfg.
+%%         R2 -->|no| R6
+%%         R6["Git prompt: vcs_info on every prompt<br/>setopt PROMPT_SUBST<br/>PROMPT = path (branch *+) >"]
+%%         R6 --> R7["setopt auto_cd<br/>cdpath = . ~ ~/jaycode"]
+%%     C1 -.-> U3["jayrc-prompt.cfg exports<br/>CLICOLOR=1  LSCOLORS"]
+%%     J9 --> R6
+%%     J7 --> R6
 %% 2026-11-10: jayci_ prefix renames, jay became jayci_jayhelp, snapcap.cfg
 %% loops over its scripts, and jayci_functions groups by repo.
 %%     J3 --> J4["Functions: src, unsrc, snapcap<br/>unalias snapcap first, for resh"]

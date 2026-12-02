@@ -142,7 +142,7 @@ and run `bash docs/diagrams/render.sh`, or they stop being the truth.
 | 5 | [Functions](docs/diagrams/5-functions.png) | Every function, where it's defined, what it calls |
 | 6 | [Update repos](docs/diagrams/6-update-repos.png) | `jayci_update_repos`, step by step |
 | 7 | [PATH and variables](docs/diagrams/7-path-and-variables.png) | How PATH is built and who sets each variable |
-| 8 | [Help and prompt](docs/diagrams/8-help-and-prompt.png) | The help commands, and how the git prompt is drawn |
+| 8 | [Help and prompt](docs/diagrams/8-help-and-prompt.png) | The help commands, and how the git prompt is drawn (set in `configs/jayrc-prompt.cfg`) |
 
 ![Startup](docs/diagrams/1-startup.png)
 
@@ -626,6 +626,7 @@ written here.
 | 2021-03-26 | `jayci.cfg` stopped sourcing it (`ad821c6`, "Simplify source order"). The commented-out block later moved to [notes.md](notes.md). From here on it sat in `scripts/` unloaded: the `*.sh` glob skips hidden files. |
 | 2023-03-28 | Moved to zsh. The new prompt in `.zshrc` (`60cda9d`) uses zsh's built-in `vcs_info` to show the branch and the `*` / `+` change markers, so `__git_ps1` wasn't needed. |
 | 2026-11-10 | Checked that nothing loads the file or calls its functions, then moved it from `scripts/` to `archives/`. |
+| 2026-12-01 | The zsh prompt moved from `.zshrc` back into [configs/jayrc-prompt.cfg](configs/jayrc-prompt.cfg) (`5a3d55f`), above the old bash prompts, wrapped so bash skips it. The path turned bright blue. |
 
 
 

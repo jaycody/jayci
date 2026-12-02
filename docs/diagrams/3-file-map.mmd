@@ -53,7 +53,7 @@ flowchart LR
     inst -.->|reads| brewf
     inst -.->|makes links, backups| HOME
 
-    gitp -.- Q1["Archived 2026-11-10: never sourced.<br/>The prompt uses zsh's vcs_info in .zshrc.<br/>History in README > Archives"]
+    gitp -.- Q1["Archived 2026-11-10: never sourced.<br/>The prompt uses zsh's vcs_info,<br/>set in configs/jayrc-prompt.cfg.<br/>History in README > Archives"]
     emacs -.- Q2["NOT linked: emacs isn't installed.<br/>alias vimorg edits the repo copy of init.el"]
     misc -.- Q3[".hushlogin would hide the Last login line,<br/>but only in ~ : not linked.<br/>_EOF_ is an empty file"]
 
@@ -65,6 +65,8 @@ flowchart LR
     class hp,hb,hc sys
 
 %% FOSSIL RECORD
+%% 2026-12-01: the prompt moved from .zshrc to configs/jayrc-prompt.cfg.
+%%     gitp -.- Q1["Archived 2026-11-10: never sourced.<br/>The prompt uses zsh's vcs_info in .zshrc.<br/>History in README > Archives"]
 %% 2026-11-10: .git-prompt.sh moved from scripts/ to archives/.
 %%     gitp["scripts/.git-prompt.sh"]
 %%     gitp -.- Q1["NOT loaded: hidden file, the *.sh glob skips it.<br/>Not needed: .zshrc uses zsh's vcs_info instead"]
