@@ -627,6 +627,7 @@ written here.
 | 2023-03-28 | Moved to zsh. The new prompt in `.zshrc` (`60cda9d`) uses zsh's built-in `vcs_info` to show the branch and the `*` / `+` change markers, so `__git_ps1` wasn't needed. |
 | 2026-11-10 | Checked that nothing loads the file or calls its functions, then moved it from `scripts/` to `archives/`. |
 | 2026-12-01 | The zsh prompt moved from `.zshrc` back into [configs/jayrc-prompt.cfg](configs/jayrc-prompt.cfg) (`5a3d55f`), above the old bash prompts, wrapped so bash skips it. The path turned bright blue. |
+| 2026-12-02 | Colors to match my editor theme: soft orange (215) path, light blue (153) git part, neither bold. Only `>` is still bold. |
 
 
 

@@ -257,7 +257,7 @@ if [ -f $HOME/.bashrc ]; then
 	echo '\t  IN ~/.bashrc --> $ source ~/.jayrc'
 else
     echo "[1] .zshrc ---> do:"
-	echo '\t $ source ~/.oh-my-zsh'
+	echo '\t THIS MAC: JAVA_HOME, PATH (JDK, ~/.local/bin, VS Code)'   # 2026-12-02: was source ~/.oh-my-zsh, see FOSSIL RECORD
 	echo '\t $ source ~/.jayrc@ -> JAY_SPACE/jayci/.jayrc'
 fi
 echo ""
@@ -379,5 +379,10 @@ fi
 #      an alias again, so the unalias before the function isn't needed.
 # unalias jay 2> /dev/null     # resh: drop the old alias before defining the function
 # function jay () {
+
+# --- 2026-12-02 ---
+# WHY: the startup banner said .zshrc sources oh-my-zsh, but nothing
+#      loads oh-my-zsh. The zsh prompt is set in configs/jayrc-prompt.cfg.
+# 	echo '\t $ source ~/.oh-my-zsh'
 #===============================================================
 

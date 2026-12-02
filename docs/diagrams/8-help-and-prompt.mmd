@@ -15,12 +15,14 @@ flowchart LR
     subgraph PROMPT ["Prompt : configs/jayrc-prompt.cfg, zsh only"]
         p1["Before every prompt : precmd hook<br/>runs vcs_info : asks git about this folder"] --> p2{"In a git repo?"}
         p2 -->|no| p3["~/jaycode >"]
-        p2 -->|yes| p4["~/jaycode/jayci (master * +) ><br/>bright blue bold path, color 39<br/>yellow (branch)<br/>red * = unstaged changes<br/>cyan + = staged changes"]
+        p2 -->|yes| p4["~/jaycode/jayci (master * +) ><br/>soft orange path, color 215<br/>light blue (branch), 153<br/>only > is bold<br/>soft red * = unstaged changes<br/>sky blue + = staged changes"]
         p2 -->|"mid merge or rebase"| p5["(branch|merge * +)"]
         p4 --> p6["> becomes # when root"]
     end
 
 %% FOSSIL RECORD
+%% 2026-12-02: path bright blue -> soft orange (215); git part yellow -> light blue (153); only > stays bold.
+%%         p2 -->|yes| p4["~/jaycode/jayci (master * +) ><br/>bright blue bold path, color 39<br/>yellow (branch)<br/>red * = unstaged changes<br/>cyan + = staged changes"]
 %% 2026-12-01: prompt moved from .zshrc to configs/jayrc-prompt.cfg; path white -> bright blue (39).
 %%     subgraph PROMPT ["Prompt : ~/.zshrc"]
 %%         p2 -->|yes| p4["~/jaycode/jayci (master * +) ><br/>white bold path<br/>yellow (branch)<br/>red * = unstaged changes<br/>cyan + = staged changes"]
