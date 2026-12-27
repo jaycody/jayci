@@ -52,36 +52,29 @@ jayci_update_repos () {
 
 
 ######### CONSOLE LOGGING UTILITIES ###########
-# Takes string and writes it to the console in red.
-jayci_error () {
-    local WHITE_ON_RED="\e[7;31m"
-    local NORMAL="\e[0m"
-    local LINE1=${1:-}
-    local LINE2=${2:-}
+# Print up to two lines using the given ANSI color code.
+_jayci_log () {
+    local COLOR=$1
+    local LINE1=${2:-}
+    local LINE2=${3:-}
 
-    printf "${WHITE_ON_RED}========================================================================${NORMAL}\n"
-    printf "${WHITE_ON_RED}  jayci:  %-60s  ${NORMAL}\n" "${LINE1}"
+    printf '\e[7;%sm========================================================================\e[0m\n' "${COLOR}"
+    printf '\e[7;%sm  jayci:  %-60s  \e[0m\n' "${COLOR}" "${LINE1}"
     if [ "${LINE2}" != "" ]
     then
-        printf "${WHITE_ON_RED}  jayci:  %-60s  ${NORMAL}\n" "${LINE2}"
+        printf '\e[7;%sm  jayci:  %-60s  \e[0m\n' "${COLOR}" "${LINE2}"
     fi
-    printf "${WHITE_ON_RED}------------------------------------------------------------------------${NORMAL}\n"
+    printf '\e[7;%sm------------------------------------------------------------------------\e[0m\n' "${COLOR}"
+}
+
+# Takes string and writes it to the console in red.
+jayci_error () {
+    _jayci_log 31 "$@"
 }
 
 # Takes string and writes it to the console in blue.
 jayci_announce () {
-    local WHITE_ON_BLUE="\e[7;34m"
-    local NORMAL="\e[0m"
-    local LINE1=${1:-}
-    local LINE2=${2:-}
-
-    printf "${WHITE_ON_BLUE}========================================================================${NORMAL}\n"
-    printf "${WHITE_ON_BLUE}  jayci:  %-60s  ${NORMAL}\n" "${LINE1}"
-    if [ "${LINE2}" != "" ]
-    then
-        printf "${WHITE_ON_BLUE}  jayci:  %-60s  ${NORMAL}\n" "${LINE2}"
-    fi
-    printf "${WHITE_ON_BLUE}------------------------------------------------------------------------${NORMAL}\n"
+    _jayci_log 34 "$@"
 }
 
 
